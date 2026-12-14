@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap');
+
+:root {
+    --base-font-size: clamp(14px, 4vw, 38px);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: transparent;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in;
+}
+
+.black-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+/* === 電腦版預設 === */
+.animation-scale-wrapper {
+    width: 300px;
+    height: 300px;
+    transform: scale(2.5);
+    transform-origin: top center;
+    margin-top: 30px;
+    margin-bottom: 460px;
+    position: relative;
+    border-radius: 50%;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+    transition: transform 0.3s ease, margin 0.3s ease;
+}
+
+/* === RWD 手機版修正 === */
+@media (max-width: 768px) {
+    .animation-scale-wrapper {
+        transform: scale(1.35);
+        margin-top: 100px;
+        margin-bottom: 150px;
+    }
+}
+
+dotlottie-player {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#layer-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.3;
+    filter: grayscale(100%);
+    z-index: 1;
+}
+
+.water-tank {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    z-index: 2;
+    overflow: hidden;
+
+    /* 固定波幅 SVG：波浪僅佔頂部 2px~18px（波幅 16px），下方為實心填滿 */
+    --sine-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 400' preserveAspectRatio='none'%3E%3Cpath d='M 0 10 Q 25 -6 50 10 T 100 10 V 400 H 0 Z' fill='black'/%3E%3C/svg%3E");
+
+    -webkit-mask-image: var(--sine-wave);
+    mask-image: var(--sine-wave);
+
+    /* 固定遮罩高度為 400px，波浪幅度不會隨水位拉長 */
+    -webkit-mask-size: 300px 400px;
+    mask-size: 300px 400px;
+
+    /* 貼齊水位頂部 */
+    -webkit-mask-position: 0px top;
+    mask-position: 0px top;
+
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+
+    animation: wave-loop 1s linear infinite;
+}
+
+#layer-fg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+}
+
+@keyframes wave-loop {
+    0% {
+        -webkit-mask-position: 0px top;
+        mask-position: 0px top;
+    }
+    100% {
+        -webkit-mask-position: -300px top;
+        mask-position: -300px top;
+    }
+}
+
+.text-container {
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 10;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.aesthetic-text {
+    color: #000000;
+    font-weight: 900;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1.5px #ffffff;
+    paint-order: stroke fill;
+    text-shadow:
+        0 0 15px rgba(255, 255, 255, 0.9),
+        0 0 30px rgba(0, 229, 255, 0.6),
+        0 0 60px rgba(0, 229, 255, 0.4);
+}
+
+.percent-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    font-size: var(--base-font-size);
+    white-space: nowrap;
+}
+
+.en-text {
+    line-height: 1.2;
+}
